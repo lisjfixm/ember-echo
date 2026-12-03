@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  html[lang='zh-Hant'] {
+    --font-display: 'Noto Serif TC', 'Cinzel', 'PingFang TC', 'Microsoft JhengHei', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --display-tracking: 0.06em;
+    --body-leading: 1.58;
+  }
+
+  html[lang='zh-Hans'] {
+    --font-display: 'Noto Serif SC', 'Cinzel', 'PingFang SC', 'Microsoft YaHei', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    --display-tracking: 0.06em;
+    --body-leading: 1.58;
+  }
+
+  html[lang='ja'] {
+    --font-display: 'Noto Serif JP', 'Cinzel', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+    --display-tracking: 0.05em;
+    --body-leading: 1.62;
+  }
+
+  html[lang='en'] {
+    --font-display: 'Cinzel', 'Noto Serif TC', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, sans-serif;
+    --display-tracking: 0.03em;
+    --body-leading: 1.5;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0a0c;
+    color: #ece6dc;
+    font-family: var(--font-sans);
+    line-height: var(--body-leading);
+    letter-spacing: 0.012em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'kern' 1, 'palt' 1;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #e8833a;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.94), 0 1px 2px rgba(0, 0, 0, 0.96);
+}
+
+@keyframes room-banner-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.96);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.98);
+  }
+}
+
+.animate-room-banner {
+  animation: room-banner-fade 2.3s ease-out forwards;
+}
+
+@keyframes map-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-map-dash {
+  animation: map-dash-flow 1.1s linear infinite;
+}
+
+/* Custom slim scrollbar for Codex & Talent modals */
+.ember-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ember-scroll::-webkit-scrollbar-track {
+  background: rgba(18, 16, 20, 0.7);
+}
+.ember-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 107, 39, 0.45);
+  border-radius: 3px;
+}
+.ember-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 131, 58, 0.75);
+}
+
+/* === Distinct Room UI Geometries & Atmospheric Animations === */
+.clip-tactical {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.clip-tactical-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.clip-jagged {
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.clip-crystal {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 6px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    6px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+.clip-void-rift {
+  clip-path: polygon(
+    0 8px,
+    16px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 16px) 100%,
+    0 100%
+  );
+}
+
+.elite-chevron-strip {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.34) 0px,
+    rgba(220, 38, 38, 0.34) 10px,
+    rgba(20, 7, 10, 0.78) 10px,
+    rgba(20, 7, 10, 0.78) 20px
+  );
+}
+
+@keyframes campfire-breathe {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scaleY(1) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.06) translateY(-1.5px);
+  }
+}
+
+.animate-campfire {
+  transform-origin: center bottom;
+  animation: campfire-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes eclipse-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-eclipse-slow {
+  transform-origin: center;
+  animation: eclipse-rotate 32s linear infinite;
+}
+
+@keyframes lantern-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-lantern-sway {
+  transform-origin: top center;
+  animation: lantern-sway 4.4s ease-in-out infinite;
+}
+
