@@ -1,20 +1,65 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 餘燼回響 · Ember Echo
 
-# Run and deploy your AI Studio app
+**深淵鐘樓 · 暗黑奇幻 3D 動作 Roguelite（React 19 + TypeScript + Three.js）**
 
-This contains everything you need to run your app locally.
+> 「戰鬥中的每一道揮刃與閃避，都會自動凝結過去六秒的軌跡，覺醒成並肩而戰的殘影。聽見鐘聲時，別回頭，向前揮刃。」
 
-View your app in AI Studio: https://ai.studio/apps/f505a66a-e599-4bb5-a38a-4772e36d582c
+## 線上試玩
 
-## Run Locally
+- **GitHub Pages**：<https://lisjfixm.github.io/ember-echo/>
 
-**Prerequisites:**  Node.js
+## 核心玩法與內容規模
 
+- **六秒戰鬥軌跡殘影系統**：即時記錄主角最近 6 秒的移動、揮砍與閃避軌跡，自動覺醒為場上並肩作戰的「殘影」；支援**殘影共鳴**（接近增幅、嘲諷分擔）與**主動引爆**（高爆發範圍清場與元素連鎖）。
+- **4 名可操作角色 × 專屬技能組與語音台詞**：
+  - **守燼者・灰（Ash）**：均衡近戰・灰燼領域增幅，場上殘影提供常駐減傷。
+  - **織影者・影（Shade）**：高機動刺客・閃避穿過殘影立即重置冷卻，終極技「萬影歸一」全殘影收束聚爆。
+  - **鳴鐘人・鐘（Bell）**：遠程控場・令殘影化為追蹤音彈共鳴砲台，消散／引爆觸發鐘波餘震。
+  - **無面者・千面（The Faceless）**：擬態召喚・以最近討伐敵人的形態喚出友方複製體追獵敵軍。
+- **3 把主武器 × 50 條武器詞條池**：斷火巨刃（高爆發破防）、影縫雙刃（極速連段累魂火）、銅鐘長槍（中距貫穿控場）。
+- **三層深淵鐘樓 · 49 間手工設計房間 · 三重結局**：涵蓋戰鬥房、精英房、拾荒商鋪、休憩聖所與隨機事件房，挑戰**灰燼巨像**、**寒鐘守衛**與**無名之鐘**三大 Boss，依條件解鎖三種結局分歧。
+- **86 件構築遺物**：橫跨殘影系（24）、元素系（18，燼／霜／影三元素反應）、生存系（16）、經濟系（14）、武器系（8）與高風險高回報詛咒系（6）。
+- **完整局外與輔助體驗**：互動式新手教學關卡、每日試煉排行榜、天賦樹、圖鑑與敘事碎片、四語系即時切換（繁體中文／簡體中文／English／日本語）、桌面鍵鼠與行動端虛擬搖桿觸控雙介面、程序化 Web Audio 音效合成。
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 操作說明（桌面端／行動端）
+
+| 動作 | 桌面鍵鼠 | 行動端觸控 |
+| --- | --- | --- |
+| 移動 | `W` `A` `S` `D` 或方向鍵 | 左側虛擬搖桿 |
+| 輕攻擊／三連段 | 滑鼠左鍵 或 `J` | 右側「輕擊」按鈕 |
+| 重攻擊／破防斬 | 滑鼠右鍵 或 `K` | 右側「重擊」按鈕 |
+| 閃避（無敵幀） | `Space` 或 `Shift` | 右側「閃避」按鈕 |
+| 主動引爆殘影 | `E` | 右側「引爆」按鈕 |
+| 角色技能 1 / 2 / 終極技 | `Q` / `R` / `F`（或數字鍵 `1` `2` `3`） | 技能快捷圓鈕 |
+| 地圖／構築檢視／暫停 | `M` / `Tab` / `Esc` | 頂部 HUD 按鈕 |
+
+## 本機開發與驗證
+
+**環境需求**：Node.js 20+
+
+```bash
+# 安裝依賴
+npm install
+
+# 啟動開發伺服器（預設 http://localhost:3000）
+npm run dev
+
+# 型別檢查、規則單元測試與正式版靜態建置
+npm run lint
+npm test
+npm run build
+```
+
+## 目錄結構
+
+```text
+src/
+  App.tsx                     # 頂層狀態編排、跨局存檔與畫面切換
+  components/                 # 主選單、戰鬥 HUD、選角試煉、天賦圖鑑、每日排行、行動端觸控與劇情演出
+  game/
+    i18n.ts                   # 繁中／簡中／英／日四語系集中字串表
+    rules.ts / rules.test.ts  # 純函式戰鬥數值、元素反應、殘影倍率與單元測試
+    tutorial.ts               # 新手教學引導狀態機
+    data/                     # 角色、武器、86 件遺物、50 條詞條、敵人、49 間房間與敘事文本
+    engine/                   # Three.js 3D 場景渲染、程序化模型貼圖、6 秒軌跡錄製重演與 Web Audio 音訊引擎
+```
